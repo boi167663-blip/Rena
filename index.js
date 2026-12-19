@@ -8,9 +8,9 @@
 
     // Replace these with your direct Postimages links (https://postimg.cc...)
     const SPRITES = {
-        idle: "https://postimg.cc",
-        happy: "https://postimg.cc",
-        dragged: "https://postimg.cc"
+        idle: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
+        happy: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
+        dragged: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg"
     };
 
     function ScreenPet() {
