@@ -25,7 +25,7 @@ definePlugin => ({
 
     // Your new Rena image
     const imageURL =
-      "https://i.postimg.cc/7PfRzNfg/IMG-2951.webp";
+      "[![IMG-2949.jpg](https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg)](https://postimg.cc/JGKp5SCS)";
 
     const clamp = (n, min, max) =>
       Math.max(min, Math.min(max, n));
