@@ -6,9 +6,9 @@ const { View, Image, Animated, PanResponder, Dimensions, StyleSheet } = ReactNat
 // Replace these with direct links to your transparent Rena GIFs/PNGs
 // Tip: You can grab her chibi sprites from the Blue Archive Wiki gallery and convert/host them
 const SPRITES = {
-  idle: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
-  walk: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
-  drag: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
+  idle: "[![IMG-2949.jpg](https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg)](https://postimg.cc/JGKp5SCS)",
+  walk: "[![IMG-2949.jpg](https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg)](https://postimg.cc/JGKp5SCS)",
+  drag: "[![IMG-2949.jpg](https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg)](https://postimg.cc/JGKp5SCS)",
 };
 
 const PET_SIZE = 90;
