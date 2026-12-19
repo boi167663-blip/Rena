@@ -1,130 +1,133 @@
-import { React, ReactNative } from "@vendetta/metro/common";
-import { after } from "@vendetta/patcher";
-import { findByName } from "@vendetta/metro";
+(function (vendetta) {
+    const { React, ReactNative } = vendetta.metro.common;
+    const { after } = vendetta.patcher;
+    const { findByName } = vendetta.metro;
+    const { View, Text, Image, Animated, PanResponder, Dimensions } = ReactNative;
 
-const { View, Text, Image, Animated, PanResponder, Dimensions } = ReactNative;
+    let unpatch;
 
-let unpatch;
-
-// Replace these with direct links to your PNGs or GIFs
-const SPRITES = {
-    idle: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
-    happy: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
-    dragged: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg"
-};
-
-function ScreenPet() {
-    const { width, height } = Dimensions.get("window");
-    
-    const pan = React.useRef(new Animated.ValueXY({ x: width - 100, y: height - 180 })).current;
-    const [sprite, setSprite] = React.useState(SPRITES.idle);
-    const [message, setMessage] = React.useState("");
-    const [facingLeft, setFacingLeft] = React.useState(false);
-
-    const say = (text, tempSprite) => {
-        setMessage(text);
-        if (tempSprite) setSprite(tempSprite);
-        setTimeout(() => {
-            setMessage("");
-            setSprite(SPRITES.idle);
-        }, 2000);
+    // Replace these with your direct Postimages links (https://postimg.cc...)
+    const SPRITES = {
+        idle: "https://postimg.cc",
+        happy: "https://postimg.cc",
+        dragged: "https://postimg.cc"
     };
 
-    // Wander randomly every 5 seconds
-    React.useEffect(() => {
-        const interval = setInterval(() => {
-            const randomX = Math.max(20, Math.min(width - 90, Math.random() * width));
-            const randomY = Math.max(60, Math.min(height - 150, Math.random() * height));
-            
-            // Flip sprite horizontally depending on movement direction
-            setFacingLeft(randomX < pan.x._value);
+    function ScreenPet() {
+        const { width, height } = Dimensions.get("window");
 
-            Animated.spring(pan, {
-                toValue: { x: randomX, y: randomY },
-                useNativeDriver: false,
-                friction: 7
-            }).start();
-        }, 5000);
+        const pan = React.useRef(new Animated.ValueXY({ x: width - 100, y: height - 180 })).current;
+        const [sprite, setSprite] = React.useState(SPRITES.idle);
+        const [message, setMessage] = React.useState("");
+        const [facingLeft, setFacingLeft] = React.useState(false);
 
-        return () => clearInterval(interval);
-    }, []);
+        const say = (text, tempSprite) => {
+            setMessage(text);
+            if (tempSprite) setSprite(tempSprite);
+            setTimeout(() => {
+                setMessage("");
+                setSprite(SPRITES.idle);
+            }, 2000);
+        };
 
-    // Touch & drag controls
-    const panResponder = React.useRef(
-        PanResponder.create({
-            onStartShouldSetPanResponder: () => true,
-            onPanResponderGrant: () => {
-                pan.setOffset({ x: pan.x._value, y: pan.y._value });
-                pan.setValue({ x: 0, y: 0 });
-                setSprite(SPRITES.dragged);
-            },
-            onPanResponderMove: Animated.event(
-                [null, { dx: pan.x, dy: pan.y }],
-                { useNativeDriver: false }
-            ),
-            onPanResponderRelease: (_, gesture) => {
-                pan.flattenOffset();
-                if (Math.abs(gesture.dx) < 5 && Math.abs(gesture.dy) < 5) {
-                    say("Purr~", SPRITES.happy);
-                } else {
-                    say("Wheee!", SPRITES.idle);
+        React.useEffect(() => {
+            const interval = setInterval(() => {
+                const randomX = Math.max(20, Math.min(width - 90, Math.random() * width));
+                const randomY = Math.max(60, Math.min(height - 150, Math.random() * height));
+
+                setFacingLeft(randomX < pan.x._value);
+
+                Animated.spring(pan, {
+                    toValue: { x: randomX, y: randomY },
+                    useNativeDriver: false,
+                    friction: 7
+                }).start();
+            }, 5000);
+
+            return () => clearInterval(interval);
+        }, []);
+
+        const panResponder = React.useRef(
+            PanResponder.create({
+                onStartShouldSetPanResponder: () => true,
+                onPanResponderGrant: () => {
+                    pan.setOffset({ x: pan.x._value, y: pan.y._value });
+                    pan.setValue({ x: 0, y: 0 });
+                    setSprite(SPRITES.dragged);
+                },
+                onPanResponderMove: Animated.event(
+                    [null, { dx: pan.x, dy: pan.y }],
+                    { useNativeDriver: false }
+                ),
+                onPanResponderRelease: (_, gesture) => {
+                    pan.flattenOffset();
+                    if (Math.abs(gesture.dx) < 5 && Math.abs(gesture.dy) < 5) {
+                        say("Purr~", SPRITES.happy);
+                    } else {
+                        say("Wheee!", SPRITES.idle);
+                    }
                 }
-            }
-        })
-    ).current;
+            })
+        ).current;
 
-    return (
-        <Animated.View
-            style={{
-                position: "absolute",
-                transform: [{ translateX: pan.x }, { translateY: pan.y }],
-                zIndex: 9999,
-                alignItems: "center"
-            }}
-            {...panResponder.panHandlers}
-        >
-            {message !== "" && (
-                <View style={{
-                    backgroundColor: "rgba(0, 0, 0, 0.75)",
-                    paddingHorizontal: 8,
-                    paddingVertical: 4,
-                    borderRadius: 10,
-                    marginBottom: 4
-                }}>
-                    <Text style={{ color: "#FFFFFF", fontSize: 12, fontWeight: "bold" }}>
-                        {message}
-                    </Text>
-                </View>
-            )}
-            <Image
-                source={{ uri: sprite }}
-                style={{
+        return React.createElement(
+            Animated.View,
+            {
+                style: {
+                    position: "absolute",
+                    transform: [{ translateX: pan.x }, { translateY: pan.y }],
+                    zIndex: 9999,
+                    alignItems: "center"
+                },
+                ...panResponder.panHandlers
+            },
+            message !== ""
+                ? React.createElement(
+                      View,
+                      {
+                          style: {
+                              backgroundColor: "rgba(0, 0, 0, 0.75)",
+                              paddingHorizontal: 8,
+                              paddingVertical: 4,
+                              borderRadius: 10,
+                              marginBottom: 4
+                          }
+                      },
+                      React.createElement(
+                          Text,
+                          { style: { color: "#FFFFFF", fontSize: 12, fontWeight: "bold" } },
+                          message
+                      )
+                  )
+                : null,
+            React.createElement(Image, {
+                source: { uri: sprite },
+                style: {
                     width: 64,
                     height: 64,
                     resizeMode: "contain",
-                    // Flips the image horizontally when walking left
                     transform: [{ scaleX: facingLeft ? -1 : 1 }]
-                }}
-            />
-        </Animated.View>
-    );
-}
-
-export default {
-    onLoad() {
-        const AppView = findByName("AppView", false) || findByName("Main", false);
-        if (AppView?.default) {
-            unpatch = after("default", AppView, (_, res) => {
-                return (
-                    <View style={{ flex: 1 }}>
-                        {res}
-                        <ScreenPet />
-                    </View>
-                );
-            });
-        }
-    },
-    onUnload() {
-        if (unpatch) unpatch();
+                }
+            })
+        );
     }
-};
+
+    return {
+        onLoad() {
+            const AppView = findByName("AppView", false) || findByName("Main", false);
+            if (AppView && AppView.default) {
+                unpatch = after("default", AppView, (_, res) => {
+                    return React.createElement(
+                        View,
+                        { style: { flex: 1 } },
+                        res,
+                        React.createElement(ScreenPet, null)
+                    );
+                });
+            }
+        },
+        onUnload() {
+            if (unpatch) unpatch();
+        }
+    };
+})(window.vendetta);
