@@ -8,9 +8,9 @@ let unpatch;
 
 // Replace these with direct links to your PNGs or GIFs
 const SPRITES = {
-    idle: "https://tenor.com",
-    happy: "https://tenor.com",
-    dragged: "https://tenor.com"
+    idle: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
+    happy: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
+    dragged: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg"
 };
 
 function ScreenPet() {
