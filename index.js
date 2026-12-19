@@ -10,13 +10,13 @@
     const SPRITES = {
         idle: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
         happy: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg",
-        dragged: "https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg"
+        dragged: "https://i.postimg.cc/brdFjWCh/47FE3C76-FAFA-4759-A86A-C66889AEAE43.png"
     };
 
     function ScreenPet() {
         const { width, height } = Dimensions.get("window");
 
-        const pan = React.useRef(new Animated.ValueXY({ x: width - 100, y: height - 180 })).current;
+        const pan = React.useRef(new Animated.ValueXY({ x: width - 500, y: height - 500 })).current;
         const [sprite, setSprite] = React.useState(SPRITES.idle);
         const [message, setMessage] = React.useState("");
         const [facingLeft, setFacingLeft] = React.useState(false);
