@@ -1,10 +1,10 @@
 (function (vendetta) {
     const { React, ReactNative } = vendetta.metro.common;
     const { after } = vendetta.patcher;
-    const { findByName } = vendetta.metro;
     const { View, Text, Image, Animated, PanResponder, Dimensions } = ReactNative;
 
     let unpatch;
+    let mounted = false;
 
     // Replace these with your direct Postimages links (https://postimg.cc...)
     const SPRITES = {
@@ -20,6 +20,11 @@
         const [sprite, setSprite] = React.useState(SPRITES.idle);
         const [message, setMessage] = React.useState("");
         const [facingLeft, setFacingLeft] = React.useState(false);
+
+        React.useEffect(() => {
+            mounted = true;
+            return () => { mounted = false; };
+        }, []);
 
         const say = (text, tempSprite) => {
             setMessage(text);
@@ -76,7 +81,8 @@
                 style: {
                     position: "absolute",
                     transform: [{ translateX: pan.x }, { translateY: pan.y }],
-                    zIndex: 9999,
+                    zIndex: 99999,
+                    elevation: 99999,
                     alignItems: "center"
                 },
                 ...panResponder.panHandlers
@@ -114,19 +120,20 @@
 
     return {
         onLoad() {
-            const AppView = findByName("AppView", false) || findByName("Main", false);
-            if (AppView && AppView.default) {
-                unpatch = after("default", AppView, (_, res) => {
-                    return React.createElement(
-                        View,
-                        { style: { flex: 1 } },
-                        res,
-                        React.createElement(ScreenPet, null)
-                    );
-                });
-            }
+            // Hooks into the top-level React Native View container
+            unpatch = after("render", View, (args, res) => {
+                if (!mounted && args[0]?.style?.flex === 1 && res?.props?.children) {
+                    mounted = true;
+                    const children = Array.isArray(res.props.children)
+                        ? res.props.children
+                        : [res.props.children];
+                    return React.cloneElement(res, {}, ...children, React.createElement(ScreenPet, { key: "screen-pet" }));
+                }
+                return res;
+            });
         },
         onUnload() {
+            mounted = false;
             if (unpatch) unpatch();
         }
     };
