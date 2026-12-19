@@ -18,7 +18,7 @@ definePlugin => ({
     } = RN;
 
     const imageURL =
-      "https://raw.githubusercontent.com/boi167663-blip/Rena/main/rena.webp";
+      "[![IMG-2949.jpg](https://i.postimg.cc/6pxFtNj6/IMG-2949.jpg)](https://postimg.cc/JGKp5SCS)";
 
     const clamp = (n, min, max) =>
       Math.max(min, Math.min(max, n));
