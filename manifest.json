@@ -1,7 +1,7 @@
 {
-  "name": "Rena Companion",
-  "description": "A draggable Rena companion with headpats, cheek pinches, boops, snacks, sleep mode and speech bubbles.",
-  "authors": [{ "name": "ChatGPT" }],
+  "name": "Rena",
+  "description": "Rena is cute.",
+  "authors": [{ "name": "FrogsAreCool4" }],
   "version": "1.1.0",
   "main": "index.js",
   "distra": { "spec": 1 }
